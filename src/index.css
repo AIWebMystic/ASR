@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-ivory: #FAF7F2;
+  --color-ivory-deep: #F2ECE4;
+  --color-blush: #F6EBED;
+  --color-blush-deep: #EAD7DA;
+  --color-alabaster: #FFFFFF;
+  --color-burgundy: #5E1B2B;
+  --color-burgundy-dark: #45121E;
+  --color-champagne: #C5A059;
+  --color-champagne-muted: #A9843E;
+  --color-charcoal: #1F1C1D;
+  --color-charcoal-muted: #5C5355;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: var(--color-burgundy);
+  }
+}
+
+@keyframes gallery-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-gallery-marquee {
+  animation: gallery-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.gallery-marquee-wrapper:hover .animate-gallery-marquee,
+.gallery-marquee-wrapper:focus-within .animate-gallery-marquee,
+.animate-gallery-marquee[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-gallery-marquee {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

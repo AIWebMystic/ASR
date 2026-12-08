@@ -1,0 +1,6 @@
+{
+  "name": "ASR Events and Special Entry and DJ Sound System",
+  "description": "Event decoration, special entry, and DJ sound system showcase for ASR Events in Pezzonipet, Vijayawada, Andhra Pradesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
